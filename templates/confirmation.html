@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Booking Confirmation</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .success {
+            font-size: 50px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .booking-id {
+            background-color: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .details {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .home-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background-color: #2e7d32;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .home-btn:hover {
+            background-color: #1b5e20;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success">
+        🎉
+    </div>
+
+    <h1>Booking Confirmed!</h1>
+
+    <p>Your procurement slot has been successfully booked.</p>
+
+
+    <div class="booking-id">
+
+        Booking ID:
+        #{{ booking_id }}
+
+    </div>
+
+
+    <div class="details">
+
+        <div class="row">
+
+            <span class="label">
+                Mobile Number
+            </span>
+
+            <span>
+                {{ mobile }}
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Crop
+            </span>
+
+            <span>
+                {{ crop }}
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Centre
+            </span>
+
+            <span>
+                {{ centre }}
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Date
+            </span>
+
+            <span>
+                {{ booking_date }}
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Time
+            </span>
+
+            <span>
+                {{ time_slot }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <a href="/" class="home-btn">
+        🏠 Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

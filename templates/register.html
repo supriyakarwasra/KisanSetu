@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Registration | KisanSetu</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8f2;
+            color: #17351d;
+        }
+
+        /* ---------- NAVBAR ---------- */
+
+        nav {
+            height: 70px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #287438;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #287438;
+        }
+
+        /* ---------- HEADER ---------- */
+
+        .page-header {
+            width: 90%;
+            max-width: 1200px;
+
+            margin: 50px auto 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-text h1 {
+            font-size: 44px;
+            margin-bottom: 15px;
+            color: #17351d;
+        }
+
+        .header-text h1 span {
+            color: #287438;
+        }
+
+        .header-text p {
+            font-size: 18px;
+            color: #5e6961;
+            line-height: 1.6;
+        }
+
+        .leaf {
+            font-size: 75px;
+        }
+
+        /* ---------- FORM CARD ---------- */
+
+        .form-card {
+            width: 90%;
+            max-width: 1200px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        .form-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 22px;
+            font-weight: bold;
+
+            color: #287438;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid #ddd;
+
+            margin-bottom: 28px;
+        }
+
+        .form-title-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #edf6e9;
+
+            font-size: 21px;
+        }
+
+        /* ---------- FORM ---------- */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+
+            color: #287438;
+
+            margin-bottom: 9px;
+
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+            height: 50px;
+
+            padding: 0 14px;
+
+            border: 1px solid #d4d9d3;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: #287438;
+
+            box-shadow: 0 0 0 2px rgba(40,116,56,0.10);
+        }
+
+        /* ---------- BUTTON ---------- */
+
+        .button-area {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .register-btn {
+
+            border: none;
+
+            background: #287438;
+
+            color: white;
+
+            padding: 15px 65px;
+
+            border-radius: 8px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+
+            background: #1d5b2a;
+
+            transform: translateY(-2px);
+        }
+
+        /* ---------- INFO BOX ---------- */
+
+        .why-register {
+
+            margin-top: 30px;
+
+            padding: 20px 25px;
+
+            background: #f7fbf4;
+
+            border: 1px solid #d7e7d1;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .why-icon {
+            font-size: 30px;
+        }
+
+        .why-register h3 {
+            color: #287438;
+            margin-bottom: 5px;
+        }
+
+        .why-register p {
+            color: #59645b;
+            line-height: 1.5;
+        }
+
+        /* ---------- BENEFITS ---------- */
+
+        .benefits {
+
+            width: 90%;
+            max-width: 1200px;
+
+            margin: 25px auto 45px;
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+
+            display: grid;
+
+            grid-template-columns: repeat(4,1fr);
+        }
+
+        .benefit {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 10px 20px;
+
+            border-right: 1px solid #ddd;
+        }
+
+        .benefit:last-child {
+            border-right: none;
+        }
+
+        .benefit-icon {
+
+            width: 55px;
+            height: 55px;
+
+            min-width: 55px;
+
+            border-radius: 50%;
+
+            background: #63a52d;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 24px;
+        }
+
+        .benefit h4 {
+            color: #287438;
+            margin-bottom: 5px;
+        }
+
+        .benefit p {
+            color: #5f685f;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+
+            text-align: center;
+
+            color: #6b756b;
+
+            font-size: 13px;
+
+            padding: 25px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+
+        @media (max-width: 950px) {
+
+            .form-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2,1fr);
+                gap: 20px;
+            }
+
+            .benefit {
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links li:nth-child(3) {
+                display: none;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .header-text h1 {
+                font-size: 34px;
+            }
+
+            .leaf {
+                display: none;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .register-btn {
+                width: 100%;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit {
+                border-right: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            🌾 KisanSetu
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/#about">About</a>
+            </li>
+
+            <li>
+                <a href="/#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <div class="header-text">
+
+            <h1>
+                Farmer <span>Registration</span>
+            </h1>
+
+            <p>
+                Register with KisanSetu to access convenient
+                and transparent crop procurement services.
+            </p>
+
+        </div>
+
+        <div class="leaf">
+            🌾
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            <div class="form-title-icon">
+                👨‍🌾
+            </div>
+
+            Farmer Details
+
+        </div>
+
+
+        <form method="POST" action="/register">
+
+            <div class="form-grid">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        👤 Farmer Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MOBILE -->
+
+                <div class="form-group">
+
+                    <label>
+                        📞 Mobile Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="mobile"
+                        placeholder="Enter mobile number"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- VILLAGE -->
+
+                <div class="form-group">
+
+                    <label>
+                        🏘️ Village
+                    </label>
+
+                    <input
+                        type="text"
+                        name="village"
+                        placeholder="Enter village name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DISTRICT -->
+
+                <div class="form-group">
+
+                    <label>
+                        📍 District
+                    </label>
+
+                    <input
+                        type="text"
+                        name="district"
+                        placeholder="Enter district"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- STATE -->
+
+                <div class="form-group">
+
+                    <label>
+                        🗺️ State
+                    </label>
+
+                    <select name="state" required>
+
+                        <option value="">
+                            Select State
+                        </option>
+
+                        <option value="Rajasthan">
+                            Rajasthan
+                        </option>
+
+                        <option value="Haryana">
+                            Haryana
+                        </option>
+
+                        <option value="Punjab">
+                            Punjab
+                        </option>
+
+                        <option value="Uttar Pradesh">
+                            Uttar Pradesh
+                        </option>
+
+                        <option value="Madhya Pradesh">
+                            Madhya Pradesh
+                        </option>
+
+                        <option value="Gujarat">
+                            Gujarat
+                        </option>
+
+                        <option value="Maharashtra">
+                            Maharashtra
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CROP -->
+
+                <div class="form-group">
+
+                    <label>
+                        🌱 Main Crop
+                    </label>
+
+                    <select name="crop" required>
+
+                        <option value="">
+                            Select Crop
+                        </option>
+
+                        <option value="Wheat">
+                            Wheat
+                        </option>
+
+                        <option value="Mustard">
+                            Mustard
+                        </option>
+
+                        <option value="Rice">
+                            Rice
+                        </option>
+
+                        <option value="Bajra">
+                            Bajra
+                        </option>
+
+                        <option value="Barley">
+                            Barley
+                        </option>
+
+                        <option value="Cotton">
+                            Cotton
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CENTRE -->
+
+                <div class="form-group">
+
+                    <label>
+                        🏢 Procurement Centre
+                    </label>
+
+                    <select name="centre" required>
+
+                        <option value="">
+                            Select Procurement Centre
+                        </option>
+
+                        <option value="Hanumangarh Centre">
+                            Hanumangarh Centre
+                        </option>
+
+                        <option value="Jaipur Centre">
+                            Jaipur Centre
+                        </option>
+
+                        <option value="Rajasthan Procurement Centre">
+                            Rajasthan Procurement Centre
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- REGISTER BUTTON -->
+
+            <div class="button-area">
+
+                <button
+                    type="submit"
+                    class="register-btn"
+                >
+                    🌾 Register as Farmer
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- WHY REGISTER -->
+
+        <div class="why-register">
+
+            <div class="why-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h3>
+                    Why Register with KisanSetu?
+                </h3>
+
+                <p>
+                    Registration allows you to book procurement
+                    slots, manage your bookings and enjoy a
+                    smoother crop procurement experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BENEFITS -->
+
+    <div class="benefits">
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                📅
+            </div>
+
+            <div>
+
+                <h4>
+                    Easy Booking
+                </h4>
+
+                <p>
+                    Book procurement slots easily.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                ⏱️
+            </div>
+
+            <div>
+
+                <h4>
+                    Save Time
+                </h4>
+
+                <p>
+                    Reduce waiting at centres.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                📋
+            </div>
+
+            <div>
+
+                <h4>
+                    Manage Bookings
+                </h4>
+
+                <p>
+                    View and manage your slots.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                🤝
+            </div>
+
+            <div>
+
+                <h4>
+                    Transparent Service
+                </h4>
+
+                <p>
+                    Simple farmer-friendly process.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        🌾 KisanSetu — Farmer Procurement Management System
+
+    </footer>
+
+
+</body>
+
+</html>

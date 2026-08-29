@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | KisanSetu</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8f2;
+            color: #17351d;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 70px;
+
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #287438;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #287438;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .page {
+            width: 90%;
+            max-width: 1200px;
+
+            margin: 50px auto;
+        }
+
+
+        /* ================= HEADING ================= */
+
+        .heading {
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+
+            color: #17351d;
+
+            margin-bottom: 12px;
+        }
+
+        .heading h1 span {
+            color: #287438;
+        }
+
+        .heading p {
+            color: #657064;
+
+            font-size: 17px;
+        }
+
+
+        /* ================= SEARCH CARD ================= */
+
+        .search-card {
+            background: white;
+
+            max-width: 700px;
+
+            margin: 0 auto 30px;
+
+            padding: 28px;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .search-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #287438;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            margin-bottom: 18px;
+        }
+
+        .search-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #edf6e9;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 19px;
+        }
+
+        .search-box {
+            display: flex;
+
+            gap: 12px;
+        }
+
+        .search-box input {
+
+            flex: 1;
+
+            height: 48px;
+
+            padding: 0 14px;
+
+            border: 1px solid #d4d9d3;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #287438;
+
+            box-shadow:
+                0 0 0 2px rgba(40,116,56,0.10);
+        }
+
+        .search-box button {
+
+            height: 48px;
+
+            padding: 0 25px;
+
+            background: #287438;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #1d5b2a;
+        }
+
+
+        /* ================= BOOKINGS CARD ================= */
+
+        .bookings-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.09);
+
+            overflow-x: auto;
+        }
+
+
+        .bookings-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #287438;
+
+            font-size: 21px;
+
+            font-weight: bold;
+
+            margin-bottom: 22px;
+        }
+
+
+        /* ================= TABLE ================= */
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+        }
+
+        th {
+
+            background: #287438;
+
+            color: white;
+
+            padding: 14px 12px;
+
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+        th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        td {
+
+            padding: 15px 12px;
+
+            text-align: center;
+
+            border-bottom: 1px solid #e1e5df;
+
+            color: #4f5c51;
+
+            font-size: 14px;
+        }
+
+        tr:hover td {
+
+            background: #f5f9f3;
+        }
+
+
+        /* ================= BOOKING ID ================= */
+
+        .booking-id {
+
+            display: inline-block;
+
+            background: #edf6e9;
+
+            color: #287438;
+
+            padding: 6px 10px;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+        }
+
+
+        /* ================= CANCEL BUTTON ================= */
+
+        .cancel-btn {
+
+            background: #d94b4b;
+
+            color: white;
+
+            border: none;
+
+            padding: 9px 16px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .cancel-btn:hover {
+
+            background: #b83232;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* ================= NO BOOKINGS ================= */
+
+        .no-booking {
+
+            text-align: center;
+
+            padding: 45px 20px;
+        }
+
+        .no-booking .empty-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+        .no-booking h3 {
+
+            color: #287438;
+
+            font-size: 23px;
+
+            margin-bottom: 8px;
+        }
+
+        .no-booking p {
+
+            color: #687268;
+
+            font-size: 15px;
+        }
+
+
+        /* ================= HOME BUTTON ================= */
+
+        .home-area {
+
+            text-align: center;
+
+            margin-top: 30px;
+        }
+
+        .home-btn {
+
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            background: #287438;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+
+            background: #1d5b2a;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            text-align: center;
+
+            color: #6b756b;
+
+            font-size: 13px;
+
+            padding: 25px;
+
+            margin-top: 20px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 650px) {
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links li:nth-child(3) {
+                display: none;
+            }
+
+            .page {
+                width: 94%;
+
+                margin-top: 35px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .search-card {
+                padding: 22px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .bookings-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            🌾 KisanSetu
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="/">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="/#about">
+                    About
+                </a>
+            </li>
+
+            <li>
+                <a href="/#contact">
+                    Contact
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="page">
+
+
+        <!-- HEADING -->
+
+        <div class="heading">
+
+            <h1>
+                📋 My <span>Bookings</span>
+            </h1>
+
+            <p>
+                View and manage your procurement slot bookings.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-card">
+
+            <div class="search-title">
+
+                <div class="search-icon">
+                    🔍
+                </div>
+
+                Find Your Bookings
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="search-box"
+            >
+
+                <input
+                    type="text"
+                    name="mobile"
+                    placeholder="Enter your registered mobile number"
+                    value="{{ mobile }}"
+                    required
+                >
+
+                <button type="submit">
+                    🔍 Search
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- BOOKINGS -->
+
+        {% if bookings %}
+
+        <div class="bookings-card">
+
+            <div class="bookings-title">
+
+                📋 Your Procurement Bookings
+
+            </div>
+
+
+            <table>
+
+                <tr>
+
+                    <th>
+                        Booking ID
+                    </th>
+
+                    <th>
+                        Crop
+                    </th>
+
+                    <th>
+                        Centre
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                    <th>
+                        Time
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="booking-id">
+                            #{{ booking["id"] }}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        🌱 {{ booking["crop"] }}
+                    </td>
+
+                    <td>
+                        🏢 {{ booking["centre"] }}
+                    </td>
+
+                    <td>
+                        📅 {{ booking["booking_date"] }}
+                    </td>
+
+                    <td>
+                        🕐 {{ booking["time_slot"] }}
+                    </td>
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="/cancel_booking/{{ booking['id'] }}"
+                            onsubmit="return confirm('Are you sure you want to cancel this booking?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="cancel-btn"
+                            >
+                                ❌ Cancel
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+
+        {% elif mobile %}
+
+
+        <!-- NO BOOKINGS -->
+
+        <div class="bookings-card">
+
+            <div class="no-booking">
+
+                <div class="empty-icon">
+                    📭
+                </div>
+
+                <h3>
+                    No Bookings Found
+                </h3>
+
+                <p>
+                    No procurement booking was found
+                    for this mobile number.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- HOME -->
+
+        <div class="home-area">
+
+            <a
+                href="/"
+                class="home-btn"
+            >
+                🏠 Back to Home
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        🌾 KisanSetu — Farmer Procurement Management System
+
+    </footer>
+
+
+</body>
+
+</html>

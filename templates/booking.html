@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slot Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+        }
+
+        label.main-label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .slots {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .slot {
+            padding: 12px;
+            background-color: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .slot:hover {
+            background-color: #c8e6c9;
+        }
+
+        .slot.booked {
+            background-color: #eeeeee;
+            border-color: #999999;
+            color: #777777;
+            cursor: not-allowed;
+        }
+
+        .slot input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .slot.booked input {
+            cursor: not-allowed;
+        }
+
+        .book-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .book-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎫 Slot Booking</h1>
+
+    <form method="POST">
+
+        <!-- Mobile -->
+        <label class="main-label">Mobile Number</label>
+
+        <input
+            type="text"
+            name="mobile"
+            placeholder="Enter mobile number"
+            required
+        >
+
+
+        <!-- Crop -->
+        <label class="main-label">Crop</label>
+
+        <select name="crop" required>
+
+            <option value="">Select Crop</option>
+
+            <option value="Wheat">Wheat</option>
+
+            <option value="Mustard">Mustard</option>
+
+            <option value="Cotton">Cotton</option>
+
+            <option value="Rice">Rice</option>
+
+            <option value="Bajra">Bajra</option>
+
+            <option value="Guar">Guar</option>
+
+        </select>
+
+
+        <!-- Centre -->
+        <label class="main-label">Procurement Centre</label>
+
+        <select name="centre" id="centre" required>
+
+            <option value="">Select Centre</option>
+
+            <option value="Hanumangarh Centre">
+                Hanumangarh Centre
+            </option>
+
+            <option value="Rawatsar Centre">
+                Rawatsar Centre
+            </option>
+
+            <option value="Nohar Centre">
+                Nohar Centre
+            </option>
+
+            <option value="Bhadra Centre">
+                Bhadra Centre
+            </option>
+
+        </select>
+
+
+        <!-- Date -->
+        <label class="main-label">Booking Date</label>
+
+        <input
+            type="date"
+            name="booking_date"
+            id="booking_date"
+            required
+        >
+
+
+        <!-- Time Slots -->
+        <label class="main-label">Select Time Slot</label>
+
+        <div id="slots" class="slots">
+
+            <p>
+                Please select centre and date first.
+            </p>
+
+        </div>
+
+        <div id="message"></div>
+
+
+        <!-- Book Button -->
+        <button
+            type="submit"
+            class="book-btn"
+        >
+            Book Slot 🎫
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    // Get centre and date elements
+    const centre = document.getElementById("centre");
+    const bookingDate = document.getElementById("booking_date");
+    const slotsContainer = document.getElementById("slots");
+    const message = document.getElementById("message");
+
+
+    // Function to load available slots
+    function loadSlots() {
+
+        const selectedCentre = centre.value;
+        const selectedDate = bookingDate.value;
+
+
+        // Check whether centre and date are selected
+        if (!selectedCentre || !selectedDate) {
+
+            slotsContainer.innerHTML =
+                "<p>Please select centre and date first.</p>";
+
+            return;
+        }
+
+
+        // Show loading message
+        slotsContainer.innerHTML =
+            "<p>Checking available slots...</p>";
+
+
+        // Send request to Flask
+        fetch(
+            `/available_slots?centre=${encodeURIComponent(selectedCentre)}&booking_date=${encodeURIComponent(selectedDate)}`
+        )
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            slotsContainer.innerHTML = "";
+
+            message.innerHTML = "";
+
+
+            // If error comes from Flask
+            if (data.error) {
+
+                message.innerHTML = "❌ " + data.error;
+
+                return;
+            }
+
+
+            // Create slot buttons
+            data.forEach(slot => {
+
+                const label = document.createElement("label");
+
+                label.classList.add("slot");
+
+
+                // If slot is booked
+                if (!slot.available) {
+
+                    label.classList.add("booked");
+
+                    label.innerHTML =
+                        `<input type="radio"
+                                disabled>
+                         ${slot.time} ❌ BOOKED`;
+
+                }
+
+                // If slot is available
+                else {
+
+                    label.innerHTML =
+                        `<input type="radio"
+                                name="time_slot"
+                                value="${slot.time}"
+                                required>
+                         ${slot.time} ✅ AVAILABLE`;
+                }
+
+
+                slotsContainer.appendChild(label);
+
+            });
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+
+            slotsContainer.innerHTML =
+                "<p>❌ Unable to load slots.</p>";
+
+        });
+
+    }
+
+
+    // When centre changes
+    centre.addEventListener(
+        "change",
+        loadSlots
+    );
+
+
+    // When date changes
+    bookingDate.addEventListener(
+        "change",
+        loadSlots
+    );
+
+</script>
+
+</body>
+</html>
